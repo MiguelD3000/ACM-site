@@ -1,0 +1,419 @@
+@import "tailwindcss";
+
+/* -------------------------------------------------------------------------- */
+/* 1. ARCHITECTURAL OVERRIDES & UTILITIES                                     */
+/* -------------------------------------------------------------------------- */
+
+html {
+  /* Enables native, ultra-fluid frame transitions on anchor jumps */
+  scroll-behavior: smooth;
+  /* Mitigates cumulative layout shifts during font compilation rendering */
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #f8fafc; /* Tailwind slate-50 sync */
+  overflow-x: hidden;
+}
+
+/* -------------------------------------------------------------------------- */
+/* 2. PREMIUM CUSTOM SCROLLBAR ENGINE                                         */
+/* -------------------------------------------------------------------------- */
+
+/* Target track width dimensions */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+/* The underlying track lane */
+::-webkit-scrollbar-track {
+  background: #020617; /* Dark slate-950 */
+}
+
+/* The sliding toggle element */
+::-webkit-scrollbar-thumb {
+  background: #1e3a8a; /* Corporate blue-900 */
+  border: 2px solid #020617;
+  border-radius: 100px;
+}
+
+/* Thumb interaction state */
+::-webkit-scrollbar-thumb:hover {
+  background: #f59e0b; /* Accent amber-500 */
+}
+
+/* -------------------------------------------------------------------------- */
+/* 3. CALCULATOR SLIDER MOUSE TRACK & DIAL ENHANCEMENT                        */
+/* -------------------------------------------------------------------------- */
+
+/* Target the input range slider knob specifically for Chrome, Safari, Edge, and Opera */
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 24px;
+  width: 24px;
+  border-radius: 50%;
+  background: #f59e0b; /* Amber accent */
+  border: 3px solid #ffffff;
+  box-shadow: 0 4px 10px rgba(30, 58, 138, 0.3); /* Soft blue drop glow */
+  cursor: grab;
+  transition: all 0.2s ease-in-out;
+}
+
+input[type="range"]::-webkit-slider-thumb:active {
+  cursor: grabbing;
+  transform: scale(1.15);
+  background: #d97706; /* Darker amber-600 */
+  box-shadow: 0 0 15px rgba(245, 158, 11, 0.5); /* Intense amber outward flare */
+}
+
+/* Target input range slider knob for Firefox */
+input[type="range"]::-moz-range-thumb {
+  height: 20px;
+  width: 20px;
+  border-radius: 50%;
+  background: #f59e0b;
+  border: 3px solid #ffffff;
+  box-shadow: 0 4px 10px rgba(30, 58, 138, 0.3);
+  cursor: grab;
+  transition: all 0.2s ease-in-out;
+}
+
+input[type="range"]::-moz-range-thumb:active {
+  cursor: grabbing;
+  transform: scale(1.15);
+}
+
+/* -------------------------------------------------------------------------- */
+/* 4. BRAND TEXT SELECTION & GLOBAL FOCUS SYSTEMS                             */
+/* -------------------------------------------------------------------------- */
+
+/* Inverts traditional browser text highlights to align with corporate brand colors */
+::selection {
+  background-color: #1e3a8a; /* Deep blue-900 */
+  color: #ffffff;
+}
+
+/* Smooth out transition animations across standard interaction components globally */
+a, button, input, select, textarea {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 200ms;
+}
+
+/* -------------------------------------------------------------------------- */
+/* 5. BEFORE / AFTER SPLIT-SLIDER                                             */
+/* -------------------------------------------------------------------------- */
+.ba-container {
+  height: 340px;
+  background: linear-gradient(180deg,#0f172a,#0b1220);
+}
+.ba-image {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+}
+.ba-before {
+  /* illustative dirty duct texture */
+  background-image: linear-gradient(120deg, #4b2e08 0%, #3a2720 40%, #2b2b2b 100%), repeating-radial-gradient(circle at 20% 30%, rgba(0,0,0,0.12) 0 2px, transparent 3px 8px), linear-gradient(180deg, rgba(0,0,0,0.08), rgba(0,0,0,0.18));
+  filter: contrast(0.9) saturate(0.6) blur(0.5px);
+}
+.ba-after {
+  /* clean duct look */
+  background-image: linear-gradient(120deg, #dbeafe 0%, #bfdbfe 50%, #ffffff 100%), radial-gradient(circle at 80% 20%, rgba(255,255,255,0.25), transparent 20%);
+  box-shadow: inset 0 0 60px rgba(255,255,255,0.04);
+  border-right: 1px solid rgba(255,255,255,0.05);
+}
+.ba-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateX(-50%);
+  cursor: ew-resize;
+  pointer-events: none;
+}
+.ba-handle-line {
+  height: 100%;
+  width: 2px;
+  background: rgba(255,255,255,0.8);
+  mix-blend-mode: overlay;
+}
+.ba-handle-circle {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  margin-left: -18px;
+  background: rgba(255,255,255,0.95);
+  color: #0b1220;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 800;
+  box-shadow: 0 6px 18px rgba(2,6,23,0.45);
+}
+.ba-label{ position: absolute; top: 10px; font-weight:700; padding:6px 10px; border-radius:8px; font-size:13px; pointer-events: none; }
+.ba-label.left{ left: 12px; background: rgba(0,0,0,0.45); color: #ffe8c2 }
+.ba-label.right{ right: 12px; background: rgba(255,255,255,0.9); color: #0b1220 }
+
+@media (max-width: 768px){
+  .ba-container{ height: 260px }
+  .ba-handle-circle{ width:30px; height:30px; margin-left:-15px }
+}
+
+/* -------------------------------------------------------------------------- */
+/* 6. HARDWARE-ACCELERATED APP MICRO-INTERACTIONS                             */
+/* -------------------------------------------------------------------------- */
+
+/* Smoothes the structural max-height accordion reveal for the new FAQ section */
+.max-h-0 {
+  max-height: 0;
+  opacity: 0;
+  transform: translateY(-4px);
+  will-change: max-height, opacity, transform;
+}
+
+.max-h-\[200px\] {
+  max-height: 24rem; /* Safe breathing room for dynamic paragraphs */
+  opacity: 1;
+  transform: translateY(0);
+  will-change: max-height, opacity, transform;
+}
+
+/* Custom fade-in for premium layout swaps (used on form success state) */
+@keyframes premiumFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.98) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: premiumFadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* -------------------------------------------------------------------------- */
+/* 7. INTERACTIVE SYSTEM MAPPING (HOT/COLD DIAGNOSTIC)                        */
+/* -------------------------------------------------------------------------- */
+.imap-graphic { min-height: 220px }
+.imap-graphic svg { display:block }
+.imap-spot { cursor: pointer; }
+.imap-spot rect, .imap-spot circle { transition: transform .15s ease, box-shadow .15s ease }
+.imap-spot:focus rect, .imap-spot:hover rect, .imap-spot:focus circle, .imap-spot:hover circle { transform: translateY(-4px); box-shadow: 0 6px 18px rgba(2,6,23,0.12) }
+.imap-panel { min-height: 120px }
+.imap-cta { transition: transform .15s ease }
+.imap-cta:hover { transform: translateY(-2px) }
+
+@media (max-width: 768px) {
+  .imap-container { padding: 10px }
+  .imap-panel { order: 3 }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Tonnage label outline                                                       */
+/* -------------------------------------------------------------------------- */
+.tonnage-label {
+  color: #f8fafc; /* near-white */
+  -webkit-text-stroke: 0.6px rgba(2,6,23,0.72);
+  text-shadow: 0 1px 0 rgba(2,6,23,0.5), 0 -1px 0 rgba(2,6,23,0.18);
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .tonnage-label { font-size: 0.85rem }
+}
+
+.tonnage-label-strong {
+  color: #000000; /* pure black for only this label */
+  -webkit-text-stroke: 0.2px rgba(0,0,0,0.8);
+  text-shadow: none;
+}
+
+/* -------------------------------------------------------------------------- */
+/* 10. WEATHER-ADAPTIVE AMBIENT THEME                                          */
+/* -------------------------------------------------------------------------- */
+/* Default gradient for hero when no theme applied */
+.theme-default { --hero-gradient: linear-gradient(135deg, #0f172a 0%, #0b1220 100%); --ambient-color: rgba(15,23,42,0.15); }
+/* Hot outside -> render crisp ice-blue ambient glows to evoke relief */
+.theme-hot { --hero-gradient: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 60%, #ffffff 100%); --ambient-color: rgba(100,185,255,0.14); }
+/* Cold outside -> warm amber/crimson warmth */
+.theme-cold { --hero-gradient: linear-gradient(135deg, #3b0b0b 0%, #7a2b14 50%, #ff8a4b 100%); --ambient-color: rgba(255,130,60,0.12); }
+.theme-mild { --hero-gradient: linear-gradient(135deg, #0f172a 0%, #0f4c81 50%, #bfd8ff 100%); --ambient-color: rgba(30,64,175,0.08); }
+
+.hero-section {
+  background-image: var(--hero-gradient) !important;
+  transition: background-image 600ms ease, box-shadow 600ms ease;
+  position: relative;
+}
+.hero-section::after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(600px 400px at 10% 20%, var(--ambient-color), transparent 20%), radial-gradient(500px 350px at 90% 80%, rgba(0,0,0,0.06), transparent 20%);
+  mix-blend-mode: screen;
+  opacity: 1;
+  transition: opacity 600ms ease, transform 900ms cubic-bezier(.2,.8,.2,1);
+}
+
+/* Slight warmth shift at night based on hour without geolocation */
+.theme-cold .hero-section::after { mix-blend-mode: normal; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-section::after { transform: translateY(0); }
+}
+
+#diagnostics,
+#thermal-score {
+  scroll-margin-top: 140px;
+}
+
+/* Weather badge styling */
+.weather-badge { font-weight: 700; }
+.weather-badge .weather-emoji { filter: drop-shadow(0 4px 8px rgba(0,0,0,0.25)); }
+.weather-popup {
+  min-width: 220px;
+  max-width: 300px;
+}
+.weather-popup div {
+  line-height: 1.55;
+}
+.weather-popup button {
+  transition: background-color 200ms ease, transform 200ms ease;
+}
+.weather-popup button:hover {
+  transform: translateY(-1px);
+}
+
+.tonnage-widget {
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+.tonnage-widget:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 18px 55px rgba(15, 23, 42, 0.08);
+}
+.tonnage-bar {
+  position: relative;
+}
+.tonnage-level {
+  transition: width 280ms ease;
+}
+.tonnage-pill {
+  border: 1px solid transparent;
+  background: rgba(15, 23, 42, 0.04);
+  border-radius: 999px;
+  padding: 0.65rem 0.8rem;
+  text-align: center;
+}
+.active-pill {
+  border-color: rgba(14, 165, 233, 0.2);
+  background: rgba(14, 165, 233, 0.12);
+  color: #0f172a;
+}
+
+.transparency-module {
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+.transparency-module:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 22px 60px rgba(15, 23, 42, 0.08);
+}
+.step-card {
+  position: relative;
+  overflow: hidden;
+}
+.step-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.12), transparent 40%);
+  pointer-events: none;
+}
+.step-marker {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  background: #0f172a;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+}
+
+/* -------------------------------------------------------------------------- */
+/* 8. SYMPTOM SOUNDBOARD DIAGNOSTIC TOOL                                      */
+/* -------------------------------------------------------------------------- */
+.sound-card {
+  min-height: 190px;
+  position: relative;
+  overflow: hidden;
+  text-align: left;
+}
+.sound-card .soundwave {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(4px, 1fr));
+  gap: 6px;
+  align-items: end;
+  height: 42px;
+}
+.sound-card .soundwave span {
+  display: block;
+  width: 100%;
+  border-radius: 999px;
+  background: #c7d2fe;
+  height: 18px;
+  opacity: 0.75;
+  transition: transform 250ms ease, background-color 250ms ease;
+}
+.sound-card:hover .soundwave span,
+.sound-card:focus-visible .soundwave span {
+  background: #6366f1;
+}
+.sound-card .soundwave span:nth-child(1) { transform: scaleY(0.6); }
+.sound-card .soundwave span:nth-child(2) { transform: scaleY(1); }
+.sound-card .soundwave span:nth-child(3) { transform: scaleY(0.4); }
+.sound-card .soundwave span:nth-child(4) { transform: scaleY(0.85); }
+.sound-card .soundwave span:nth-child(5) { transform: scaleY(0.55); }
+.sound-card:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 4px;
+}
+.symptom-detail {
+  border: 1px solid rgba(59, 130, 246, 0.18);
+}
+@media (max-width: 768px) {
+  .sound-card { min-height: 160px; }
+}
+
+/* -------------------------------------------------------------------------- */
+/* 9. THERMAL HEALTH SCORE QUIZ                                                 */
+/* -------------------------------------------------------------------------- */
+ .quiz-card { border: 1px solid #e2e8f0; background: #ffffff; }
+.quiz-card button { text-align: left; }
+.score-card {
+  border: 1px solid rgba(59,130,246,0.18);
+  background: #eff6ff;
+}
+.score-card button { transition: transform .2s ease; }
+.score-card button:hover { transform: translateY(-2px); }
+@media (max-width: 768px) {
+  .quiz-card { min-height: 166px; }
+}
